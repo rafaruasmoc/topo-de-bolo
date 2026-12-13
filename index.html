@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topo de bolo pronto</title>
+<meta name="claude:search" content="Ferramenta para confeiteiras montarem o topo de bolo direto numa folha A4 em tamanho real. A pessoa envia as imagens que a cliente mandou, a IA recorta o fundo, e ela arrasta, aumenta e gira cada peça com o dedo; peças encostadas viram um recorte só com borda branca e linha de corte. O app também gera toppers de docinho, tags e caixinha milk com o mesmo tema e baixa o PDF para imprimir.">
+<meta name="theme-color" content="#c2185b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&family=Great+Vibes&family=Alex+Brush&family=Parisienne&family=Allura&family=Pinyon+Script&family=Dancing+Script&family=Sacramento&family=Satisfy&family=Pacifico&family=Lobster&family=Cookie&family=Yellowtail&family=Kaushan+Script&family=Playball&family=Princess+Sofia&family=Grand+Hotel&family=Berkshire+Swash&family=Cherry+Swash&family=Henny+Penny&family=Emilys+Candy&family=Mountains+of+Christmas&family=Sofia&family=Lilita+One&family=Luckiest+Guy&family=Chewy&family=Titan+One&family=Bubblegum+Sans&family=Baloo+2&family=Cherry+Bomb+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7f9,#1b1115);--ink:light-dark(#2a1a20,#f7eaef);--soft:light-dark(#6d5560,#c9b1bb);--rasp:#c2185b;--rasp2:light-dark(#c2185b,#ff7aa8);--mint:light-dark(#d9f2ec,#12302b);--card:light-dark(#fff,#281b20);--line:light-dark(#f0d2dc,#45303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--rasp);color:#fff;padding:24px 16px 26px}
+header div{max-width:1240px;margin:auto}
+header h1{font-size:clamp(30px,5vw,46px);font-weight:700}
+header p{margin:8px 0 0;max-width:66ch;font-size:17px;opacity:.95}
+</style>
+<header><div>
+<h1>Topo de bolo pronto para imprimir</h1>
+<p>Envie as imagens que a cliente mandou e arrume tudo direto na folha A4, em tamanho real. Peças encostadas viram um recorte só. O app também faz toppers de docinho, tags e caixinha com o mesmo tema.</p>
+</div></header>
+
+<style>
+.app{max-width:1240px;margin:auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:24px;align-items:start}
+@media(max-width:960px){.app{grid-template-columns:minmax(0,1fr)}}
+.drop{display:block;border:2px dashed var(--rasp2);border-radius:18px;padding:20px 16px;text-align:center;background:var(--card);cursor:pointer}
+.drop.on{background:var(--mint)}
+.drop b{display:block;font-family:Fredoka,sans-serif;font-size:20px;color:var(--rasp2)}
+.drop span{color:var(--soft);font-size:14px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
+.card h2{grid-column:1/-1;font-size:21px;color:var(--rasp2)}
+.full{grid-column:1/-1}
+.card label{display:flex;flex-direction:column;font-size:14px;color:var(--soft);gap:4px}
+.card input[type=number],.card input[type=text],.card select{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--bg);min-height:44px}
+.card input[type=color]{min-height:44px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+input[type=range]{accent-color:var(--rasp);min-height:30px;width:100%}
+.chk{flex-direction:row!important;align-items:center;gap:8px!important;color:var(--ink)!important;font-size:16px!important}
+.chk input{width:22px;height:22px;accent-color:var(--rasp)}
+.muted{font-size:14px;color:var(--soft);margin:0}
+.ghost{background:var(--card);border:2px solid var(--line)}
+.main{background:var(--rasp);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:0 14px;font-size:14px;background:var(--bg);border:2px solid var(--line)}
+.chips button[aria-pressed=true]{background:var(--rasp);border-color:var(--rasp);color:#fff}
+.im{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.im img{width:48px;height:48px;object-fit:contain;border-radius:10px;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/12px 12px}
+.im b{font-size:15px}
+.im .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.im .row select{flex:1;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 8px}
+.im .row button{min-height:40px;font-size:14px}
+.link{background:none;color:var(--rasp2);padding:0 6px;font-size:14px}
+.fonts{max-height:260px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:4px;background:var(--bg)}
+.fonts h3{font:700 13px Nunito,sans-serif;color:var(--soft);margin:8px 4px 4px}
+.fonts .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.fonts button{min-height:52px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-weight:400;font-size:24px;line-height:1.1;padding:4px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--rasp2)}
+.fonts button[aria-pressed=true]{border-color:var(--rasp);box-shadow:0 0 0 2px var(--rasp) inset}
+.kitrow{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 84px 96px;gap:8px;align-items:end;padding-top:8px;border-top:1px solid var(--line)}
+.kitrow label{font-size:13px}
+.kitrow .kimg{grid-column:1/-1}
+</style>
+<main class="app">
+<section aria-label="Folha A4">
+<style>
+.ed{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.ed h2{font-size:22px;color:var(--rasp2)}
+.pages{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pages button{min-height:38px;font-size:14px;padding:0 14px;background:var(--bg);border:2px solid var(--line)}
+.pages button[aria-pressed=true]{background:var(--rasp);color:#fff;border-color:var(--rasp)}
+.paperwrap{background:#d9cfd3;border-radius:12px;padding:12px;display:flex;justify-content:center}
+#stage{display:block;width:100%;max-width:560px;aspect-ratio:210/297;background:#fff;box-shadow:0 6px 22px rgba(0,0,0,.25);touch-action:none;cursor:grab}
+.selbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;margin-top:12px}
+.selbar label{display:flex;flex-direction:column;font-size:14px;color:var(--soft);gap:2px}
+.tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.tools button{min-height:40px;font-size:14px}
+.layers{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.layers button{min-height:34px;font-size:13px;padding:0 12px;background:var(--bg);border:2px solid var(--line)}
+.layers button[aria-pressed=true]{border-color:#2f6fe0;color:#2f6fe0}
+.hint{font-size:13px;color:var(--soft);margin:8px 0 0}
+.q{font-size:13px;padding:6px 10px;border-radius:10px;background:#ffe1a8;color:#5a3b00;margin:8px 0 0}
+</style>
+<div class="ed">
+<h2>Folha A4 em tamanho real</h2>
+<p class="hint" style="margin:4px 0 0">Arraste as peças com o dedo. Dois dedos aumentam, diminuem e giram. No computador, use a rodinha do mouse sobre a peça escolhida. Peças encostadas viram um recorte só.</p>
+<div class="pages" id="pages"></div>
+<div class="paperwrap"><canvas id="stage" aria-label="Folha A4 para arrumar as peças"></canvas></div>
+<div class="layers" id="layers"></div>
+<div class="selbar">
+<label class="full"><span>Altura da peça escolhida: <b id="hcm">-</b></span><input type="range" id="hsl" min="1" max="28" step="0.5" value="8"></label>
+<label class="full">Girar a peça escolhida<input type="range" id="rot" min="-180" max="180" value="0"></label>
+<div class="tools">
+<button class="ghost" id="front">Para frente</button>
+<button class="ghost" id="back">Para trás</button>
+<button class="ghost" id="dup">Duplicar</button>
+<button class="ghost" id="del">Apagar peça</button>
+<button class="ghost" id="addName">+ Nome e idade</button>
+</div>
+</div>
+<div id="edq"></div>
+</div>
+</section>
+
+<section aria-label="Pedido e kit">
+<div class="card"><h2>O que você vai fazer?</h2><div class="chips" id="modes"><button data-m="topo" aria-pressed="true">Topo de bolo</button><button data-m="kTop" aria-pressed="false">Toppers</button><button data-m="kTag" aria-pressed="false">Tags</button><button data-m="kBox" aria-pressed="false">Caixinhas</button></div>
+<p class="muted">Toque em um ou mais. Dá para fazer só as caixinhas ou só as tags, sem o topo e até sem imagem.</p></div>
+<label class="drop" id="drop"><input type="file" id="file" accept="image/*" multiple><b>Enviar imagens da cliente</b><span>Foto da criança, personagem, escudo, flores... Dá para enviar várias de uma vez.</span></label>
+
+<div class="card">
+<h2>Pedido</h2>
+<div class="chips full" id="occ"></div>
+<label>Nome<input type="text" id="name" value="" placeholder="Ex.: Maria"></label>
+<label>Idade ou frase<input type="text" id="age" value="" placeholder="Ex.: 5 anos"></label>
+<div class="full"><span class="muted">Fonte do nome (toque para escolher)</span><div class="fonts" id="fonts"></div></div>
+<label class="full">Cor<input type="color" id="color" value="#c2185b"></label>
+<label>Letra<select id="tstyle"><option value="lisa">Cor lisa</option><option value="ouro">Dourada</option><option value="prata">Prateada</option><option value="rose">Rosé gold</option></select></label>
+<label>Segunda linha<select id="l2"><option value=".6">Menor</option><option value=".85">Quase igual</option><option value="1">Igual</option></select></label>
+<label class="chk"><input type="checkbox" id="dark"> Contorno nas letras</label>
+<label>Cor do contorno<input type="color" id="dcolor" value="#5c3310"></label>
+<label class="full"><span>Borda: <b id="bv">4</b> mm</span><input type="range" id="border" min="1" max="10" step="0.5" value="4"></label>
+<label class="full">Cor da borda<input type="color" id="bcolor" value="#ffffff"></label>
+<label class="chk full"><input type="checkbox" id="cut" checked> Linha de corte cinza em volta</label>
+<div class="full" id="imgs"></div>
+</div>
+
+<div class="card">
+<h2>Kit da festa</h2>
+<p class="muted full">Sai nas folhas seguintes, com o mesmo nome e cor. Cada item pode usar uma imagem diferente.</p>
+<div class="kitrow"><label class="chk"><input type="checkbox" id="kTop"> Toppers de docinho</label><label>Qtd<input type="number" id="qTop" min="0" max="120" value="30"></label><label>Tamanho cm<input type="number" id="cTop" min="2.5" max="8" step="0.5" value="4"></label><label class="kimg">Imagem dos toppers<select id="iTop" data-k="top"></select></label></div>
+<div class="kitrow"><label class="chk"><input type="checkbox" id="kTag"> Tags</label><label>Qtd<input type="number" id="qTag" min="0" max="120" value="20"></label><label>Frase<input type="text" id="tTag" value="Obrigado!"></label><label class="kimg">Imagem das tags<select id="iTag" data-k="tag"></select></label></div>
+<div class="kitrow"><label class="chk"><input type="checkbox" id="kBox"> Caixinhas</label><label>Qtd<input type="number" id="qBox" min="0" max="40" value="4"></label><span></span>
+<label class="kimg">Imagem da caixinha<select id="iBox" data-k="box"></select></label>
+<label class="kimg">Modelo<select id="mBox"><option value="milk">Milk</option><option value="bala">Bala</option><option value="meia">Meia bala</option><option value="tri">Triângulo</option><option value="pip">Saquinho pipoca</option><option value="maleta">Maleta</option><option value="cone">Cone</option><option value="marmita">Marmitinha</option><option value="cubo">Caixa cubo</option><option value="trap">Caixa trapézio</option><option value="petala">Forminha 4 pétalas</option></select></label>
+<label><span id="lwBox">Lado cm</span><input type="number" id="wBox" min="2" max="10" step="0.5" value="6.5"></label><label><span id="lhBox">Altura cm</span><input type="number" id="hBox" min="3" max="18" step="0.5" value="9"></label><label>Cor<input type="color" id="cBox" value="#fce4ec"></label>
+<label>Estampa<select id="pBox"><option value="">Lisa</option><option value="bolinha">Bolinhas</option><option value="flor">Florzinhas</option><option value="coracao">Corações</option><option value="estrela">Estrelas</option><option value="listra">Listras</option><option value="xadrez">Xadrez</option></select></label><label>Cor da estampa<input type="color" id="pcBox" value="#ffffff"></label><span></span>
+<label class="chk kimg"><input type="checkbox" id="bigBox" checked> Maior tamanho que cabe na folha A4 (mantém o formato) <small class="muted" id="bigInfo"></small></label>
+<label class="kimg"><span>Tamanho da imagem na caixinha: <b id="sBv">75</b>%</span><input type="range" id="sBox" min="30" max="100" step="5" value="75"></label>
+<label class="chk kimg"><input type="checkbox" id="k3d"> Apliques 3D: folha extra com a imagem recortada, do mesmo tamanho da caixinha, para colar por cima com fita dupla-face de espuma</label></div>
+<p class="muted full" id="boxHint"></p>
+</div>
+
+<style>
+.pv{background:var(--mint);border-radius:18px;padding:16px;margin-top:12px}
+.pv h2{font-size:22px}
+.stat{margin:4px 0 12px;color:var(--soft)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sheets img{width:100%;aspect-ratio:210/297;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.16);border-radius:3px}
+.msg{min-height:22px;font-size:14px;margin:0 0 8px}
+.warn{background:#ffe1a8;color:#5a3b00;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 8px}
+.eco{background:var(--card);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.eco b{display:block;font-family:Fredoka,sans-serif;font-size:26px;color:#1b8a57;line-height:1.1}
+.save{background:var(--card);border:2px solid var(--rasp2);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:15px}
+.tip{font-size:14px;color:var(--soft);margin:12px 0 0}
+</style>
+<div class="pv">
+<h2>Folhas para imprimir</h2>
+<p class="stat" id="stat">Preparando…</p>
+<div class="act"><button class="main" id="pdf" hidden>Baixar PDF para imprimir</button><button class="ghost" id="png" hidden>Baixar imagens (PNG)</button><button class="ghost" id="docx" hidden>Baixar em Word</button></div>
+<div class="save" id="save" hidden><b>Como salvar as folhas:</b><br>No iPhone: toque e segure cada folha e escolha <b>Salvar na Fotos</b>.<br>No Android: toque e segure e escolha <b>Baixar imagem</b>.<br>No computador: botão direito na folha e <b>Salvar imagem como</b>.</div>
+<p class="msg" id="msg"></p>
+<div class="eco" id="eco" hidden></div>
+<div id="warns"></div>
+<div class="sheets" id="sheets"></div>
+<p class="tip"><b>Na hora de imprimir:</b> escolha "Tamanho real" ou "100%". Papel fotográfico de 180 g a 230 g. Tracejado escuro: recortar. Tracejado claro: dobrar.</p>
+</div>
+</section>
+</main>
+
+<style>
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:grid;place-items:center;padding:12px;z-index:9}
+.mbox{background:var(--card);border-radius:18px;padding:16px;width:min(760px,100%)}
+.mbox p{margin:0 0 10px}
+.mwrap{position:relative;touch-action:none;user-select:none;display:flex;justify-content:center;background:#222;border-radius:10px;overflow:hidden}
+.mwrap img{display:block;max-width:100%;max-height:62vh;pointer-events:none}
+#mrect{position:absolute;border:3px dashed #ffb703;background:rgba(255,183,3,.18);pointer-events:none}
+.mrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>
+<div id="modal" hidden><div class="mbox" role="dialog" aria-label="Escolher parte da imagem">
+<p><b>Arraste o dedo sobre a parte que você quer usar.</b> Deixe uma pequena folga em volta.</p>
+<div class="mwrap" id="mwrap"><img id="mimg" alt="Imagem para escolher a parte"><div id="mrect" hidden></div></div>
+<div class="mrow"><button class="main" id="mok">Usar esta parte</button><button class="ghost" id="mall">Imagem inteira</button><button class="ghost" id="mno">Cancelar</button></div>
+</div></div>
+
+<script src="jspdf.umd.min.js"></script>
+<script src="ort.wasm.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const DPI=300,K=DPI/25.4,PW=2480,PH=3508,MG=Math.round(5*K),GAP=Math.round(3*K);
+const S=4,SW=210*S,SH=297*S;
+const FONTG=[["Cursivas elegantes", ["Great Vibes", "Alex Brush", "Parisienne", "Allura", "Pinyon Script", "Dancing Script", "Sacramento", "Satisfy", "Pacifico", "Lobster", "Cookie", "Yellowtail", "Kaushan Script", "Playball"]], ["Conto de fadas", ["Princess Sofia", "Grand Hotel", "Berkshire Swash", "Cherry Swash", "Henny Penny", "Emilys Candy", "Mountains of Christmas", "Sofia"]], ["Divertidas", ["Lilita One", "Luckiest Guy", "Chewy", "Titan One", "Bubblegum Sans", "Baloo 2", "Cherry Bomb One", "Fredoka"]]];
+const OCC=['Aniversário','Mesversário','Casamento','Batizado','Chá de bebê','Formatura'];
+const st={occ:'Aniversário',imgs:[],pages:[[]],pg:0,sel:null,border:4,bcolor:'#ffffff',tstyle:'lisa',l2:.6,dark:false,dcolor:'#5c3310',cut:true,font:'Great Vibes',color:'#c2185b',kimg:{top:null,tag:null,box:null},doTopo:true};
+let nid=1,imgCount=0,sessP=null,dl=null,inClaude=false,sheets=[],busy=false,again=false,timer=null,textCache={k:'',c:null},outline=null;
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=t=>{$('#msg').textContent=t};
+const val=id=>$(id).value;
+const items=()=>st.pages[st.pg];
+const allItems=()=>st.pages.flat();
+
+/* ---------- IA de recorte ---------- */
+async function loadModel(){
+  let r=await fetch('u2netp.onnx').catch(()=>null);
+  if(r&&r.ok){const ct=r.headers.get('content-type')||'';if(!ct.includes('text/html'))return new Uint8Array(await r.arrayBuffer())}
+  r=await fetch('u2netp-modelo.txt');if(!r.ok)throw new Error('modelo não encontrado');
+  const t=(await r.text()).trim(),bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
+function getSess(){
+  if(!sessP){sessP=(async()=>{if(!window.ort)throw new Error('motor da IA não carregou');ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=new URL('./',document.baseURI).href;
+    return ort.InferenceSession.create(await loadModel(),{executionProviders:['wasm']})})();sessP.catch(()=>{sessP=null})}
+  return sessP}
+async function aiMask(c){
+  const Z=320,t=mk(Z,Z),x=t.getContext('2d');x.drawImage(c,0,0,Z,Z);
+  const d=x.getImageData(0,0,Z,Z).data;let mx=1;for(let i=0;i<d.length;i+=4)mx=Math.max(mx,d[i],d[i+1],d[i+2]);
+  const f=new Float32Array(3*Z*Z),M=[.485,.456,.406],SD=[.229,.224,.225];
+  for(let i=0;i<Z*Z;i++)for(let k=0;k<3;k++)f[k*Z*Z+i]=(d[i*4+k]/mx-M[k])/SD[k];
+  const s=await getSess(),out=await s.run({[s.inputNames[0]]:new ort.Tensor('float32',f,[1,3,Z,Z])}),o=out[s.outputNames[0]].data;
+  let lo=Infinity,hi=-Infinity;for(const v of o){if(v<lo)lo=v;if(v>hi)hi=v}
+  const m=mk(Z,Z),mc=m.getContext('2d'),md=mc.createImageData(Z,Z);
+  for(let i=0;i<Z*Z;i++)md.data[i*4+3]=Math.round((o[i]-lo)/(hi-lo||1)*255);
+  mc.putImageData(md,0,0);const cx=c.getContext('2d');cx.globalCompositeOperation='destination-in';cx.drawImage(m,0,0,c.width,c.height);cx.globalCompositeOperation='source-over'}
+function clean(c){
+  const x=c.getContext('2d'),w=c.width,h=c.height,id=x.getImageData(0,0,w,h),a=id.data,n=w*h;
+  for(let i=3;i<a.length;i+=4)if(a[i]<40)a[i]=0;
+  const lab=new Int32Array(n),stk=new Int32Array(n);let best=0,bs=0,cur=0;
+  for(let s=0;s<n;s++){if(lab[s]||a[s*4+3]<=128)continue;cur++;let sp=0,sz=0;stk[sp++]=s;lab[s]=cur;
+    while(sp){const i=stk[--sp];sz++;const px=i%w;for(const j of [px>0?i-1:-1,px<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<n&&!lab[j]&&a[j*4+3]>128){lab[j]=cur;stk[sp++]=j}}
+    if(sz>bs){bs=sz;best=cur}}
+  let keep=new Uint8Array(n);for(let i=0;i<n;i++)keep[i]=lab[i]===best?1:0;
+  for(let r=0;r<3;r++){const k2=keep.slice();for(let i=0;i<n;i++)if(!keep[i]){const px=i%w;if((px>0&&keep[i-1])||(px<w-1&&keep[i+1])||(i>=w&&keep[i-w])||(i<n-w&&keep[i+w]))k2[i]=1}keep=k2}
+  for(let i=0;i<n;i++)if(!keep[i]||(lab[i]&&lab[i]!==best))a[i*4+3]=0;
+  x.putImageData(id,0,0)}
+function removeBg(d,tol){
+  const a=d.data,w=d.width,h=d.height,t=tol*4,cs=[0,w-1,(h-1)*w,(h-1)*w+w-1];let r=0,g=0,b=0;
+  for(const i of cs){r+=a[i*4];g+=a[i*4+1];b+=a[i*4+2]}r/=4;g/=4;b/=4;
+  const ok=i=>{const o=i*4;return a[o+3]<30||Math.abs(a[o]-r)+Math.abs(a[o+1]-g)+Math.abs(a[o+2]-b)<=t};
+  const seen=new Uint8Array(w*h),stk=new Int32Array(w*h);let sp=0;const push=i=>{if(!seen[i]&&ok(i)){seen[i]=1;stk[sp++]=i}};
+  for(let x=0;x<w;x++){push(x);push((h-1)*w+x)}for(let y=0;y<h;y++){push(y*w);push(y*w+w-1)}
+  while(sp){const i=stk[--sp];a[i*4+3]=0;const x=i%w;if(x>0)push(i-1);if(x<w-1)push(i+1);if(i>=w)push(i-w);if(i<w*(h-1))push(i+w)}}
+function bbox(c){const w=c.width,h=c.height,a=c.getContext('2d').getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(a[(y*w+x)*4+3]>16){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  return x1<0?null:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1}}
+function crop(c,b){const o=mk(b.w,b.h);o.getContext('2d').drawImage(c,b.x,b.y,b.w,b.h,0,0,b.w,b.h);return o}
+async function procImg(p){
+  const k=[p.mode,JSON.stringify(p.crop)].join('|');if(p._k===k)return p.cc;
+  const im=p.img,nw=im.naturalWidth,nh=im.naturalHeight,r=p.crop||{x:0,y:0,w:1,h:1};
+  const sw=Math.max(1,r.w*nw),sh=Math.max(1,r.h*nh),s=Math.min(1,1400/Math.max(sw,sh));
+  const c=mk(sw*s,sh*s),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,r.x*nw,r.y*nh,sw,sh,0,0,c.width,c.height);p.err='';
+  if(p.mode==='ia'){try{await aiMask(c);clean(c)}catch(e){p.err='Não consegui rodar o recorte por IA aqui. Troque para "Fundo liso".';p._k='';p.cc=null;return null}}
+  else if(p.mode==='liso'){const d=x.getImageData(0,0,c.width,c.height);removeBg(d,20);x.putImageData(d,0,0);clean(c)}
+  const b=bbox(c);p._k=k;p.cc=b?crop(c,b):null;p.oh=b?b.h/s:0;return p.cc}
+
+/* ---------- Texto ---------- */
+function shade(hex){const n=parseInt(hex.slice(1),16);return `rgb(${Math.round((n>>16)*.62)},${Math.round((n>>8&255)*.62)},${Math.round((n&255)*.62)})`}
+function hexA(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`}
+function textCanvas(lines,font,color,fs=300){
+  lines=lines.map(l=>String(l).trim()).filter(Boolean);if(!lines.length)return null;
+  const sizes=lines.map((_,i)=>i?fs*st.l2:fs),m=mk(10,10).getContext('2d');
+  const w=Math.max(...lines.map((l,i)=>{m.font=`${sizes[i]}px "${font}"`;return m.measureText(l).width}))+fs*2.4;
+  const ys=[];let y=fs*1.8;sizes.forEach((sz,i)=>{if(i)y+=sizes[i-1]*.42+sz*.5;ys.push(y)});
+  const c=mk(w,y+fs*1.8),x=c.getContext('2d');x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+  const MET={ouro:['#7a4e12','#f7e08a','#c8922e','#fff2b0','#a8741f'],prata:['#555','#f4f4f4','#9a9a9a','#ffffff','#777'],rose:['#7a3b32','#f9d3c6','#c98471','#ffe6dc','#a9604f']}[st.tstyle];
+  lines.forEach((l,i)=>{x.font=`${sizes[i]}px "${font}"`;
+    if(st.dark){x.lineWidth=sizes[i]*.09;x.strokeStyle=st.dcolor;x.strokeText(l,w/2,ys[i])}
+    else{x.lineWidth=sizes[i]*.2;x.strokeStyle='#fff';x.strokeText(l,w/2,ys[i])}});
+  lines.forEach((l,i)=>{x.font=`${sizes[i]}px "${font}"`;
+    if(MET){const g=x.createLinearGradient(0,ys[i]-sizes[i]*.6,0,ys[i]+sizes[i]*.5);g.addColorStop(0,MET[1]);g.addColorStop(.45,MET[2]);g.addColorStop(.6,MET[3]);g.addColorStop(1,MET[4]);x.fillStyle=g}
+    else x.fillStyle=i?shade(color):color;
+    x.fillText(l,w/2,ys[i])});
+  const b=bbox(c);return b?crop(c,b):null}
+function nameCanvas(){const k=[val('#name'),val('#age'),st.font,st.color,st.tstyle,st.l2,st.dark,st.dcolor].join('|');if(textCache.k!==k)textCache={k,c:textCanvas([val('#name'),val('#age')],st.font,st.color)};return textCache.c}
+
+/* ---------- Folha A4 (editor) ---------- */
+const stage=$('#stage');stage.width=SW;stage.height=SH;const sx=stage.getContext('2d');
+const srcOf=it=>it.kind==='text'?nameCanvas():(st.imgs.find(p=>p.id===it.imgId)||{}).cc;
+const dims=it=>{const s=srcOf(it);return s?{s,w:it.w,h:it.w*s.height/s.width}:null};
+function drawItems(ctx,k,list){for(const it of list){const d=dims(it);if(!d)continue;ctx.save();ctx.translate(it.x*k,it.y*k);ctx.rotate(it.r*Math.PI/180);ctx.drawImage(d.s,-d.w*k/2,-d.h*k/2,d.w*k,d.h*k);ctx.restore()}}
+function outlineFor(list,k){
+  const W=210*k,H=297*k,B=st.border*k,L=st.cut?.4*k:0,sil=mk(W,H),s=sil.getContext('2d');drawItems(s,k,list);
+  const bb=bbox(sil);if(!bb)return null;const pad=Math.ceil(B+L+3),rx=Math.max(0,bb.x-pad),ry=Math.max(0,bb.y-pad),rw=Math.min(W,bb.x+bb.w+pad)-rx,rh=Math.min(H,bb.y+bb.h+pad)-ry;
+  const tint=col=>{const c=mk(rw,rh),x=c.getContext('2d');x.drawImage(sil,rx,ry,rw,rh,0,0,rw,rh);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,rw,rh);return c};
+  const out=mk(W,H),o=out.getContext('2d');
+  const grow=(c,r)=>{for(const f of [1,.75,.5,.25]){const rr=r*f,n=Math.max(20,Math.ceil(rr/1.5));for(let i=0;i<n;i++){const a=i/n*2*Math.PI;o.drawImage(c,rx+rr*Math.cos(a),ry+rr*Math.sin(a))}}o.drawImage(c,rx,ry)};
+  if(L)grow(tint('#555'),B+L);grow(tint(st.bcolor),B);return out}
+function renderStage(full){
+  if(full)outline=outlineFor(items(),S);
+  sx.fillStyle='#fff';sx.fillRect(0,0,SW,SH);
+  sx.save();sx.setLineDash([8,8]);sx.strokeStyle='#e6c3d0';sx.lineWidth=2;sx.strokeRect(5*S,5*S,200*S,287*S);sx.restore();
+  if(outline&&full!==false)sx.drawImage(outline,0,0);
+  if(outline&&full===false){sx.save();sx.globalAlpha=.35;sx.drawImage(outline,0,0);sx.restore()}
+  drawItems(sx,S,items());
+  const it=items().find(i=>i.id===st.sel),d=it&&dims(it);
+  if(d){sx.save();sx.translate(it.x*S,it.y*S);sx.rotate(it.r*Math.PI/180);sx.strokeStyle='#2f6fe0';sx.lineWidth=3;sx.setLineDash([12,8]);sx.strokeRect(-d.w*S/2-6,-d.h*S/2-6,d.w*S+12,d.h*S+12);sx.restore()}
+  if(!items().length){sx.fillStyle='#b48a9a';sx.font='600 30px Nunito, sans-serif';sx.textAlign='center';sx.fillText('Envie imagens: elas aparecem aqui',SW/2,SH/2)}}
+function hit(mx,my){const L=items();for(let i=L.length-1;i>=0;i--){const it=L[i],d=dims(it);if(!d)continue;const a=-it.r*Math.PI/180,dx=mx-it.x,dy=my-it.y,rx=dx*Math.cos(a)-dy*Math.sin(a),ry=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(rx)<=d.w/2+2&&Math.abs(ry)<=d.h/2+2)return it}return null}
+const toMM=e=>{const r=stage.getBoundingClientRect();return{x:(e.clientX-r.left)*210/r.width,y:(e.clientY-r.top)*297/r.height}};
+const ptrs=new Map();let drag=null,pinch=null,fullT=null;
+const later=()=>{clearTimeout(fullT);fullT=setTimeout(()=>{renderStage(true);queue()},250)};
+stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);const p=toMM(e);ptrs.set(e.pointerId,p);
+  if(ptrs.size===1){const it=hit(p.x,p.y);st.sel=it?it.id:null;drag=it?{it,dx:p.x-it.x,dy:p.y-it.y}:null;pinch=null;syncSel();renderStage(false)}
+  else if(ptrs.size===2){const it=items().find(i=>i.id===st.sel);if(it){const [a,b]=[...ptrs.values()];pinch={it,d0:Math.hypot(b.x-a.x,b.y-a.y)||1,a0:Math.atan2(b.y-a.y,b.x-a.x),w0:it.w,r0:it.r};drag=null}}});
+stage.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=toMM(e);ptrs.set(e.pointerId,p);
+  if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()],d=Math.hypot(b.x-a.x,b.y-a.y),an=Math.atan2(b.y-a.y,b.x-a.x);pinch.it.w=Math.max(8,Math.min(400,pinch.w0*d/pinch.d0));pinch.it.r=Math.round(pinch.r0+(an-pinch.a0)*180/Math.PI);syncVals();renderStage(false)}
+  else if(drag){drag.it.x=Math.min(210,Math.max(0,p.x-drag.dx));drag.it.y=Math.min(297,Math.max(0,p.y-drag.dy));renderStage(false)}});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size){const moved=drag||true;drag=null;if(moved)later()}};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',e=>{const it=selIt();if(!it)return;e.preventDefault();it.w=Math.max(8,Math.min(400,it.w*(e.deltaY<0?1.06:1/1.06)));syncVals();renderStage(false);later()},{passive:false});
+const selIt=()=>items().find(i=>i.id===st.sel);
+const nameOf=it=>it.kind==='text'?'Nome e idade':((st.imgs.find(p=>p.id===it.imgId)||{}).name||'Imagem');
+function syncVals(){const it=selIt(),d=it&&dims(it);$('#hcm').textContent=d?(d.h/10).toFixed(1).replace('.',',')+' cm':'-';if(d){$('#hsl').value=(d.h/10).toFixed(1);$('#rot').value=it.r}}
+function syncSel(){const it=selIt();for(const id of ['#hsl','#rot','#front','#back','#dup','#del'])$(id).disabled=!it;syncVals();
+  $('#layers').innerHTML=items().map(i=>`<button data-it="${i.id}" aria-pressed="${i.id===st.sel}">${esc(nameOf(i))}</button>`).join('');
+  $('#pages').innerHTML=st.pages.map((_,i)=>`<button data-pg="${i}" aria-pressed="${i===st.pg}">Folha ${i+1}</button>`).join('')+'<button data-pg="new">+ Folha</button>'}
+$('#layers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sel=+b.dataset.it;syncSel();renderStage(false)});
+$('#pages').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pg==='new'){st.pages.push([]);st.pg=st.pages.length-1}else st.pg=+b.dataset.pg;st.sel=null;syncSel();renderStage(true)});
+$('#hsl').addEventListener('input',e=>{const it=selIt(),d=it&&dims(it);if(!d)return;it.w=+e.target.value*10*d.s.width/d.s.height;syncVals();renderStage(false);later()});
+$('#rot').addEventListener('input',e=>{const it=selIt();if(!it)return;it.r=+e.target.value;renderStage(false);later()});
+$('#front').addEventListener('click',()=>{const it=selIt();if(!it)return;st.pages[st.pg]=items().filter(i=>i!==it).concat(it);syncSel();renderStage(true);queue()});
+$('#back').addEventListener('click',()=>{const it=selIt();if(!it)return;st.pages[st.pg]=[it].concat(items().filter(i=>i!==it));syncSel();renderStage(true);queue()});
+$('#dup').addEventListener('click',()=>{const it=selIt();if(!it)return;const d0=dims(it),fs=d0&&freeSpot(d0.w,d0.h),c={...it,id:nid++,x:fs?fs.x:Math.min(200,it.x+12),y:fs?fs.y:Math.min(287,it.y+12)};if(!fs)msg('Não coube sem encostar. Diminua as peças ou use + Folha: peças encostadas viram um recorte só.');if(it.kind==='img'){const p=st.imgs.find(q=>q.id===it.imgId);if(p){const np={...p,id:nid++,name:'Imagem '+(++imgCount),crop:p.crop?{...p.crop}:null,placed:true};st.imgs.push(np);c.imgId=np.id;renderImgs()}}items().push(c);st.sel=c.id;syncSel();renderStage(true);queue()});
+$('#del').addEventListener('click',()=>{const it=selIt();if(!it)return;st.pages[st.pg]=items().filter(i=>i!==it);st.sel=null;syncSel();renderStage(true);queue()});
+$('#addName').addEventListener('click',()=>{if(!nameCanvas()){$('#name').focus();return msg('Digite o nome primeiro, no cartão Pedido.')}const nc=nameCanvas(),hh=120*nc.height/nc.width,fp=freeSpot(120,hh),it={id:nid++,kind:'text',x:fp?fp.x:105,y:fp?fp.y:240,w:120,r:0};items().push(it);st.sel=it.id;syncSel();renderStage(true);queue()});
+function freeSpot(w,h){const L=items().map(i=>{const d=dims(i);return d?{x:i.x-d.w/2-4,y:i.y-d.h/2-4,w:d.w+8,h:d.h+8}:null}).filter(Boolean);
+  for(let y=8;y+h<=289;y+=6)for(let x=8;x+w<=202;x+=6){if(!L.some(r=>x<r.x+r.w&&x+w>r.x&&y<r.y+r.h&&y+h>r.y))return{x:x+w/2,y:y+h/2}}return null}
+function placeImg(p){if(!p.cc)return;let h=80,w=h*p.cc.width/p.cc.height;if(w>150){w=150;h=w*p.cc.height/p.cc.width}
+  let s=freeSpot(w,h);if(!s){const h2=50,w2=h2*p.cc.width/p.cc.height;s=freeSpot(w2,h2);if(s){h=h2;w=w2}}
+  if(!s){st.pages.push([]);st.pg=st.pages.length-1;s={x:105,y:20+h/2}}
+  items().push({id:nid++,kind:'img',imgId:p.id,x:s.x,y:s.y,w,r:0});p.placed=true}
+
+/* ---------- Kit ---------- */
+function fit(x,src,cx,cy,bw,bh){if(!src)return;const k=Math.min(bw/src.width,bh/src.height),w=src.width*k,h=src.height*k;x.drawImage(src,cx-w/2,cy-h/2,w,h)}
+function cutDash(x,w){x.setLineDash([w*3,w*2.2]);x.lineWidth=w;x.strokeStyle='#666'}
+function topper(D,src){const d=D*10*K,c=mk(d+12,d+12),x=c.getContext('2d'),r=d/2,cx=r+6,cy=r+6;
+  x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.lineWidth=d*.06;x.strokeStyle=st.color;x.beginPath();x.arc(cx,cy,r-d*.03,0,7);x.stroke();
+  fit(x,src,cx,cy-d*.09,d*.6,d*.44);const nm=val('#name').trim(),ny=src?cy+d*.25:cy,nf=src?d*.17:d*.26;
+  if(nm){x.font=`${nf}px "${st.font}"`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=d*.03;x.strokeStyle='#fff';x.strokeText(nm,cx,ny,d*.78);x.fillStyle=st.color;x.fillText(nm,cx,ny,d*.78)}
+  if(st.cut){cutDash(x,4);x.beginPath();x.arc(cx,cy,r+2,0,7);x.stroke()}return c}
+function tag(src){const w=55*K,h=30*K,c=mk(w+10,h+10),x=c.getContext('2d'),o=5,n=h*.32;
+  const path=()=>{x.beginPath();x.moveTo(o+h*.12,o);x.lineTo(o+w-n,o);x.lineTo(o+w,o+h/2);x.lineTo(o+w-n,o+h);x.lineTo(o+h*.12,o+h);x.quadraticCurveTo(o,o+h,o,o+h-h*.12);x.lineTo(o,o+h*.12);x.quadraticCurveTo(o,o,o+h*.12,o);x.closePath()};
+  path();x.fillStyle='#fff';x.fill();x.lineWidth=h*.035;x.strokeStyle=st.color;x.stroke();
+  x.fillStyle='#fff';x.beginPath();x.arc(o+w-n*.75,o+h/2,h*.07,0,7);x.fill();x.lineWidth=3;x.strokeStyle=st.color;x.stroke();
+  fit(x,src,o+h*.5,o+h/2,h*.72,h*.72);const tx=src?o+h*.95+(w-n-h*.95)/2:o+(w-n)/2+h*.05,mw=src?w-n-h*1.05:w-n-h*.3;
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle=st.color;x.font=`${h*.27}px "${st.font}"`;x.fillText(val('#tTag')||'Obrigado!',tx,o+h*.38,mw);
+  x.fillStyle=shade(st.color);x.font=`700 ${h*.15}px Nunito, sans-serif`;x.fillText([val('#name'),val('#age')].filter(Boolean).join(' · '),tx,o+h*.68,mw);
+  if(st.cut){cutDash(x,4);path();x.stroke();x.beginPath();x.arc(o+w-n*.75,o+h/2,h*.07,0,7);x.stroke()}return c}
+function boxArt(x,src,cx,cy,w,h,rot=0){x.save();x.translate(cx,cy);x.rotate(rot);
+  const sc=(+val('#sBox')||75)/100,nm=val('#name').trim(),ag=val('#age').trim();let dw=0,dh=0;
+  if(w>h*1.4&&src){const bw=w*(nm?.5:.9)*sc,bh=h*.88*sc,ix=nm?-w*.24:0;if(src){const k=Math.min(bw/src.width,bh/src.height);dw=src.width*k;dh=src.height*k;x.drawImage(src,ix-dw/2,-dh/2,dw,dh)}
+    if(nm){const fs=Math.min(h*.3,w*.13),tx=w*.24,mw=w*.46;x.textAlign='center';x.textBaseline='middle';x.font=`${fs}px "${st.font}"`;x.lineJoin='round';x.lineWidth=fs*.15;x.strokeStyle='#fff';const ty=ag?-fs*.25:0;x.strokeText(nm,tx,ty,mw);x.fillStyle=st.color;x.fillText(nm,tx,ty,mw);
+      if(ag){x.font=`700 ${fs*.45}px Nunito, sans-serif`;x.lineWidth=fs*.1;x.strokeText(ag,tx,ty+fs*.75,mw);x.fillStyle=shade(st.color);x.fillText(ag,tx,ty+fs*.75,mw)}}
+    x.restore();return{w:dw,h:dh}}
+  if(!src){if(nm){const fs=Math.min(w*.24,h*.16),ty=ag?-fs*.25:0;x.textAlign='center';x.textBaseline='middle';x.font=`${fs}px "${st.font}"`;x.lineJoin='round';x.lineWidth=fs*.15;x.strokeStyle='#fff';x.strokeText(nm,0,ty,w*.9);x.fillStyle=st.color;x.fillText(nm,0,ty,w*.9);
+      if(ag){x.font=`700 ${fs*.45}px Nunito, sans-serif`;x.lineWidth=fs*.1;x.strokeText(ag,0,ty+fs*.75,w*.9);x.fillStyle=shade(st.color);x.fillText(ag,0,ty+fs*.75,w*.9)}}x.restore();return{w:0,h:0}}
+  const bw=w*.86*sc,bh=h*(nm?.62:.85)*sc;
+  if(src){const k=Math.min(bw/src.width,bh/src.height);dw=src.width*k;dh=src.height*k;x.drawImage(src,-dw/2,(nm?-h*.13:0)-dh/2,dw,dh)}
+  if(nm){const fs=Math.min(w*.2,h*.12),ty=h*.31;x.textAlign='center';x.textBaseline='middle';x.font=`${fs}px "${st.font}"`;x.lineJoin='round';x.lineWidth=fs*.15;x.strokeStyle='#fff';x.strokeText(nm,0,ty,w*.88);x.fillStyle=st.color;x.fillText(nm,0,ty,w*.88);
+    if(ag){x.font=`700 ${fs*.5}px Nunito, sans-serif`;x.fillStyle=shade(st.color);x.fillText(ag,0,ty+fs*.68,w*.88)}}
+  x.restore();return{w:dw,h:dh}}
+function patTile(kind,col){const t=Math.round(9*K),c=mk(t,t),x=c.getContext('2d');x.fillStyle=col;x.strokeStyle=col;const h=t/2;
+  if(kind==='bolinha'){for(const [a,b] of [[h,h],[0,0],[t,0],[0,t],[t,t]]){x.beginPath();x.arc(a,b,t*.13,0,7);x.fill()}}
+  else if(kind==='listra'){x.lineWidth=t*.2;x.beginPath();for(const k of [-1,0,1]){x.moveTo(k*t,t);x.lineTo(k*t+t,0)}x.stroke()}
+  else if(kind==='xadrez'){x.globalAlpha=.45;x.fillRect(0,0,h,h);x.fillRect(h,h,h,h)}
+  else{const at=(cx,cy,sz)=>{x.save();x.translate(cx,cy);
+      if(kind==='coracao'){x.beginPath();x.moveTo(0,sz*.35);x.bezierCurveTo(-sz*.9,-sz*.25,-sz*.35,-sz*.95,0,-sz*.35);x.bezierCurveTo(sz*.35,-sz*.95,sz*.9,-sz*.25,0,sz*.35);x.fill()}
+      else if(kind==='estrela'){x.beginPath();for(let i=0;i<10;i++){const rr=i%2?sz*.4:sz,a=-Math.PI/2+i*Math.PI/5;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.closePath();x.fill()}
+      else{for(let i=0;i<5;i++){const a=i*2*Math.PI/5;x.beginPath();x.arc(Math.cos(a)*sz*.5,Math.sin(a)*sz*.5,sz*.38,0,7);x.fill()}x.fillStyle='#ffd54f';x.beginPath();x.arc(0,0,sz*.3,0,7);x.fill();x.fillStyle=col}
+      x.restore()};const z=t*.22;at(h,h,z);for(const [a,b] of [[0,0],[t,0],[0,t],[t,t]])at(a,b,z*.7)}
+  return c}
+function finishBox(x,P,folds,arts,src){x.fillStyle=val('#cBox')||'#fce4ec';x.fill(P,'evenodd');
+  const pk=val('#pBox');if(pk){x.save();x.clip(P,'evenodd');x.fillStyle=x.createPattern(patTile(pk,val('#pcBox')||'#ffffff'),'repeat');x.fillRect(-1e5,-1e5,2e5,2e5);x.restore()}let a={w:0,h:0};for(const f of arts)a=boxArt(x,src,...f);
+  x.save();x.setLineDash([12,9]);x.lineWidth=3;x.strokeStyle='#b89aa6';x.stroke(folds);x.restore();x.save();cutDash(x,4);x.stroke(P);x.restore();return a}
+const BOXDEF={milk:{w:6.5,h:9,lw:'Lado cm',lh:'Altura cm',hint:'Milk: sai deitada na folha (paisagem), no tamanho do molde tradicional: 6,5 cm de lado e 9 cm de altura. Tampa com as duas abas furadas para a fita e fundo com abas de trava.'},
+  bala:{w:5,h:5,lw:'Lado cm',lh:'Corpo cm',hint:'Bala: as duas pontas franzem nos losangos vazados; amarre com fita no pescoço.'},
+  meia:{w:5,h:5,lw:'Lado cm',lh:'Corpo cm',hint:'Meia bala: uma ponta de bala (amarrada com fita) e o fundo fechado com encaixe.'},
+  pip:{w:8,h:6,lw:'Largura cm',lh:'Altura cm',hint:'Saquinho pipoca: sai em duas metades iguais (frente e verso). Cole a aba de cada metade na lateral da outra e dobre o fundo sanfonado.'},
+  maleta:{w:7,h:5,lw:'Largura cm',lh:'Altura cm',hint:'Maleta: as duas frentes sobem e formam a alça com o furo oval; as laterais fecham com as linguetas de encaixe. Fundo de encaixe.'},
+  cone:{w:6,h:12,lw:'Boca cm',lh:'Altura cm',hint:'Cone: enrole e cole na aba. Boca é a largura da abertura.'},
+  marmita:{w:7,h:3,lw:'Largura cm',lh:'Altura cm',hint:'Marmitinha: tampa com encaixe na frente; as abinhas dos cantos colam por dentro das laterais. A imagem sai na tampa e na frente.'},
+  cubo:{w:5,h:5,lw:'Lado cm',lh:'Altura cm',hint:'Caixa cubo: tampa e fundo de encaixe. Lado igual à altura faz um cubo perfeito.'},
+  trap:{w:4,h:5,lw:'Fundo cm',lh:'Altura cm',hint:'Caixa trapézio: mais larga em cima. Fundo de encaixe; em cima as quatro abas fecham com a lingueta entrando na fenda. A imagem sai nos quatro lados.'},
+  petala:{w:3,h:3,lw:'Base cm',lh:'Pétala cm',hint:'Forminha 4 pétalas: base quadrada e quatro pétalas que sobem em volta do doce. Base é o fundo; Pétala é quanto cada pétala sobe.'},
+  tri:{w:5,h:12,lw:'Base cm',lh:'Altura cm',hint:'Triângulo: quatro lados em leque (pirâmide), aba de cola e fundo quadrado de encaixe. A imagem sai nos quatro lados.'}};
+function tuckBottom(P,p,y0){P.lineTo(3.9*p,y0+.45*p);P.lineTo(3.1*p,y0+.45*p);P.lineTo(3*p,y0);P.lineTo(2*p,y0);
+  P.lineTo(1.9*p,y0+.45*p);P.lineTo(1.1*p,y0+.45*p);P.lineTo(p,y0);P.lineTo(p,y0+p);P.lineTo(.96*p,y0+1.22*p);P.quadraticCurveTo(.95*p,y0+1.32*p,.84*p,y0+1.32*p);
+  P.lineTo(.16*p,y0+1.32*p);P.quadraticCurveTo(.05*p,y0+1.32*p,.04*p,y0+1.22*p);P.lineTo(0,y0+p);P.lineTo(0,y0)}
+function milkBox(src,p,L){const tb=.2*p,t=.53*p,y1=tb+t,y0=y1+L,g=.13*p,rr=tb*.45,o=6,c=mk(4*p+g+2*o,y0+.73*p+2*o),x=c.getContext('2d');x.translate(o,o);
+  const P=new Path2D();P.moveTo(0,y0);
+  for(let i=0;i<4;i++){const X=i*p;if(i%2===0){P.lineTo(X+.02*p,tb);P.lineTo(X+.02*p,rr);P.quadraticCurveTo(X+.02*p,0,X+.02*p+rr,0);P.lineTo(X+.98*p-rr,0);P.quadraticCurveTo(X+.98*p,0,X+.98*p,rr);P.lineTo(X+.98*p,tb);P.lineTo(X+p,tb)}else P.lineTo(X+p,tb)}
+  const gw=.13*p;P.lineTo(4*p+gw,tb+gw*.7);P.lineTo(4*p+gw,y1-gw*.8);P.lineTo(4*p,y1);P.lineTo(4*p+gw,y1+gw*.8);P.lineTo(4*p+gw,y0-gw);P.lineTo(4*p,y0);
+  const U=235,BT=[[[0,0],[0,170],[65,170],[65,105],[175,105],[175,170],[235,170],[235,0]],[[0,0],[170,80],[170,170],[235,170],[235,0]],[[0,0],[60,105],[60,170],[170,170],[170,105],[235,0]],[[0,0],[0,170],[65,170],[65,80],[235,0]]];
+  for(let i=3;i>=0;i--)for(const [u,d] of BT[i].slice().reverse())P.lineTo(i*p+u/U*p,y0+d/U*p);
+  P.closePath();
+  for(const i of [0,2])for(const f of [.32,.68]){const cx=i*p+f*p,cy=tb*.5+t*.05;P.moveTo(cx+p*.035,cy);P.arc(cx,cy,p*.035,0,7)}
+  const F=new Path2D(),H=(y,a,b)=>{F.moveTo(a,y);F.lineTo(b,y)},V=(X,a,b)=>{F.moveTo(X,a);F.lineTo(X,b)};
+  H(tb,0,p);H(tb,2*p,3*p);H(y1,0,4*p);H(y0,0,4*p);for(let i=1;i<=4;i++)V(i*p,tb,y0);
+  for(const i of [1,3]){const X=i*p;F.moveTo(X,y1);F.lineTo(X+p/2,tb);F.lineTo(X+p,y1)}
+  const a=finishBox(x,P,F,[[p/2,y1+L/2,p,L],[2.5*p,y1+L/2,p,L]],src);return{c,a,faces:2}}
+function balaBox(src,p,L,half){const z=p*.83,f=p*.4,e=f+z,rs=p/8,g=Math.min(10*K,p*.25),q=.36*p,o=6,y0=e+L,bot=half?1.32*p:e,c=mk(4*p+g+2*o,e+L+bot+2*o),x=c.getContext('2d');x.translate(o,o);
+  const P=new Path2D();P.moveTo(0,e);P.lineTo(q,f+z/2);P.lineTo(0,f);P.lineTo(0,rs);
+  for(let i=0;i<16;i++)P.arc(rs+i*2*rs,rs,rs,Math.PI,0);
+  P.lineTo(4*p+g,rs+g*.5);P.lineTo(4*p+g,f-g*.3);P.lineTo(4*p,f);P.lineTo(4*p-q,f+z/2);P.lineTo(4*p,e);
+  P.lineTo(4*p+g,e+g*.5);P.lineTo(4*p+g,y0-g*.5);P.lineTo(4*p,y0);
+  if(!half){P.lineTo(4*p-q,y0+z/2);P.lineTo(4*p,y0+z);P.lineTo(4*p+g,y0+z+g*.3);P.lineTo(4*p+g,y0+e-rs-g*.5);P.lineTo(4*p,y0+e-rs);
+    for(let i=15;i>=0;i--)P.arc(rs+i*2*rs,y0+e-rs,rs,0,Math.PI);P.lineTo(0,y0+z);P.lineTo(q,y0+z/2);P.lineTo(0,y0)}
+  else tuckBottom(P,p,y0);
+  P.closePath();
+  const dia=yc=>{for(let i=1;i<4;i++){P.moveTo(i*p,yc-z/2);P.lineTo(i*p+q,yc);P.lineTo(i*p,yc+z/2);P.lineTo(i*p-q,yc);P.closePath()}};dia(f+z/2);if(!half)dia(y0+z/2);
+  const F=new Path2D(),H=(y,x0=0,x1=4*p)=>{F.moveTo(x0,y);F.lineTo(x1,y)},V=(X,a,b)=>{F.moveTo(X,a);F.lineTo(X,b)};
+  H(f);H(e);H(y0);for(let i=1;i<=4;i++){V(i*p,e,y0);V(i*p,rs,f)}for(let i=0;i<4;i++)H(f+z/2,i*p+(i?q:q),(i+1)*p-q);
+  if(!half){H(y0+z);for(let i=1;i<=4;i++)V(i*p,y0+z,y0+e-rs);for(let i=0;i<4;i++)H(y0+z/2,i*p+q,(i+1)*p-q)}else H(y0+p,0,p);
+  const arts=half?[[p/2,e+L/2,p,L],[2.5*p,e+L/2,p,L]]:[[p/2,e+L/2,L,p,-Math.PI/2],[2.5*p,e+L/2,L,p,-Math.PI/2]];const a=finishBox(x,P,F,arts,src);return{c,a,faces:2}}
+function triBox(src,b,s){s=Math.max(s,b*1.2);const th=2*Math.asin(b/(2*s)),D=k=>{const a=Math.PI/2-k*th;return[Math.cos(a),Math.sin(a)]},Pk=[0,1,2,3,4].map(k=>D(k).map(v=>v*s));
+  const g=Math.min(8*K,b*.2),add=(p,v,m)=>[p[0]+v[0]*m,p[1]+v[1]*m],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],nrm=v=>{const l=Math.hypot(v[0],v[1]);return[v[0]/l,v[1]/l]};
+  const pts=[[0,0]],ops=[];const L=p=>{ops.push(['l',p]);pts.push(p)},Q=(c,p)=>{ops.push(['q',c,p]);pts.push(c,p)};
+  const flap=(A,B,d)=>{const u=nrm(sub(B,A)),n=nrm(add(A,sub(B,A),.5));L(add(add(A,u,.04*b),n,d*.6));Q(add(add(A,u,.04*b),n,d),add(add(A,u,.2*b),n,d));L(add(add(B,u,-.2*b),n,d));Q(add(add(B,u,-.04*b),n,d),add(add(B,u,-.04*b),n,d*.6));L(B)};
+  L(Pk[0]);flap(Pk[0],Pk[1],.35*b);const n1=nrm(add(Pk[1],sub(Pk[2],Pk[1]),.5));const R1=add(Pk[1],n1,b),R2=add(Pk[2],n1,b);L(R1);flap(R1,R2,.3*b);L(Pk[2]);
+  flap(Pk[2],Pk[3],.35*b);L(Pk[4]);const d4=D(4),m=[d4[1],-d4[0]];L(add(add(Pk[4],m,g),d4,-g*.6));L(add(add([0,0],m,g*.5),d4,g*1.6));
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),o=6,mx=Math.min(...xs),my=Math.min(...ys),c=mk(Math.max(...xs)-mx+2*o,Math.max(...ys)-my+2*o),x=c.getContext('2d');x.translate(o-mx,o-my);
+  const P=new Path2D();P.moveTo(0,0);for(const op of ops){if(op[0]==='l')P.lineTo(...op[1]);else P.quadraticCurveTo(...op[1],...op[2])}P.closePath();
+  const F=new Path2D();for(const k of [1,2,3,4]){F.moveTo(0,0);F.lineTo(...Pk[k])}for(const k of [0,1,2]){F.moveTo(...Pk[k]);F.lineTo(...Pk[k+1])}F.moveTo(...R1);F.lineTo(...R2);
+  const arts=[0,1,2,3].map(k=>{const am=Math.PI/2-(k+.5)*th,cc=D(k+.5).map(v=>v*s*.7);return[cc[0],cc[1],.62*b,.4*s,am-Math.PI/2]});
+  const a=finishBox(x,P,F,arts,src);return{c,a,faces:4}}
+function pipBox(src,W,H){const D=W*.36,rs=W/10,bf=D*.62,g=Math.min(8*K,D*.23),o=6,c=mk(W+D+g+2*o,H+bf+2*o),x=c.getContext('2d');x.translate(o,o);
+  const P=new Path2D();P.moveTo(0,H);P.lineTo(0,rs);for(let i=0;i<5;i++)P.arc(rs+i*2*rs,rs,rs,Math.PI,0);
+  P.lineTo(W+D,rs);P.lineTo(W+D+g,rs+g);P.lineTo(W+D+g,H-g);P.lineTo(W+D,H);P.lineTo(W+D,H+bf);P.lineTo(W,H+bf);P.lineTo(W,H);
+  P.lineTo(W-bf*.38,H+bf);P.lineTo(bf*.38,H+bf);P.lineTo(0,H);P.closePath();
+  const F=new Path2D();F.moveTo(0,H);F.lineTo(W+D,H);F.moveTo(W,rs);F.lineTo(W,H);F.moveTo(W+D,rs);F.lineTo(W+D,H);
+  F.moveTo(W,H);F.lineTo(W+D/2,H-D/2);F.lineTo(W+D,H);F.moveTo(W+D/2,H-D/2);F.lineTo(W+D/2,rs);
+  const a=finishBox(x,P,F,[[W/2,rs+(H-rs)/2,W,H-rs]],src);return{c,a,faces:2,copies:2}}
+function rrect(P,x,y,w,h,r){P.moveTo(x+r,y);P.lineTo(x+w-r,y);P.quadraticCurveTo(x+w,y,x+w,y+r);P.lineTo(x+w,y+h-r);P.quadraticCurveTo(x+w,y+h,x+w-r,y+h);P.lineTo(x+r,y+h);P.quadraticCurveTo(x,y+h,x,y+h-r);P.lineTo(x,y+r);P.quadraticCurveTo(x,y,x+r,y);P.closePath()}
+function maletaBox(src,F,H){const D=.37*F,T=.43*F,g=Math.min(8*K,.1*F),o=6,X=[0,D,D+F,2*D+F],Wd=[D,F,D,F],W4=2*D+2*F,y1=T,y0=T+H,c=mk(W4+g+2*o,y0+1.32*D+2*o),x=c.getContext('2d');x.translate(o,o);
+  const P=new Path2D();P.moveTo(0,y0);P.lineTo(0,y1);
+  for(let i=0;i<4;i++){const X0=X[i],w=Wd[i];if(i%2===0){P.lineTo(X0+.05*w,y1-.6*T);P.quadraticCurveTo(X0+.05*w,y1-T,X0+.5*w,y1-T);P.quadraticCurveTo(X0+.95*w,y1-T,X0+.95*w,y1-.6*T);P.lineTo(X0+w,y1)}
+    else{P.lineTo(X0+.08*w,y1-.38*T);P.lineTo(X0+.02*w,y1-.45*T);P.lineTo(X0+.02*w,y1-.85*T);P.quadraticCurveTo(X0+.02*w,y1-T,X0+.12*w,y1-T);P.lineTo(X0+.88*w,y1-T);P.quadraticCurveTo(X0+.98*w,y1-T,X0+.98*w,y1-.85*T);P.lineTo(X0+.98*w,y1-.45*T);P.lineTo(X0+.92*w,y1-.38*T);P.lineTo(X0+w,y1)}}
+  P.lineTo(W4+g,y1+g);P.lineTo(W4+g,y0-g);P.lineTo(W4,y0);
+  const X3=X[3];P.lineTo(X3+F-.1*D,y0+.3*D);P.lineTo(X3+.1*D,y0+.3*D);P.lineTo(X3,y0);
+  P.lineTo(X[2]+.9*D,y0+.45*D);P.lineTo(X[2]+.1*D,y0+.45*D);P.lineTo(X[2],y0);
+  const X1=X[1];P.lineTo(X1+F,y0+D);P.lineTo(X1+F-.04*F,y0+1.22*D);P.quadraticCurveTo(X1+F-.05*F,y0+1.32*D,X1+F-.15*F,y0+1.32*D);P.lineTo(X1+.15*F,y0+1.32*D);P.quadraticCurveTo(X1+.05*F,y0+1.32*D,X1+.04*F,y0+1.22*D);P.lineTo(X1,y0+D);P.lineTo(X1,y0);
+  P.lineTo(.9*D,y0+.45*D);P.lineTo(.1*D,y0+.45*D);P.lineTo(0,y0);P.closePath();
+  for(const i of [1,3])rrect(P,X[i]+.29*F,y1-.79*T,.42*F,.22*T,.1*T);
+  for(const i of [0,2])rrect(P,X[i]+.47*D,y1-.56*T,.06*D,.48*T,.03*D);
+  const F2=new Path2D();F2.moveTo(0,y1);F2.lineTo(W4,y1);F2.moveTo(0,y0);F2.lineTo(W4,y0);for(const X0 of [D,D+F,2*D+F,W4]){F2.moveTo(X0,y1);F2.lineTo(X0,y0)}F2.moveTo(X1,y0+D);F2.lineTo(X1+F,y0+D);
+  const a=finishBox(x,P,F2,[[X[1]+F/2,y1+H/2,F,H],[X[3]+F/2,y1+H/2,F,H]],src);return{c,a,faces:2}}
+function cuboBox(src,A,H){const g=Math.min(8*K,.22*A),o=6,y1=1.32*A,y0=y1+H,c=mk(4*A+g+2*o,y0+1.32*A+2*o),x=c.getContext('2d');x.translate(o,o);
+  const P=new Path2D();P.moveTo(0,y1);P.lineTo(.1*A,y1-.45*A);P.lineTo(.9*A,y1-.45*A);P.lineTo(A,y1);
+  P.lineTo(A,y1-A);P.lineTo(1.04*A,y1-1.22*A);P.quadraticCurveTo(1.05*A,y1-1.32*A,1.16*A,y1-1.32*A);P.lineTo(1.84*A,y1-1.32*A);P.quadraticCurveTo(1.95*A,y1-1.32*A,1.96*A,y1-1.22*A);P.lineTo(2*A,y1-A);P.lineTo(2*A,y1);
+  P.lineTo(2.1*A,y1-.45*A);P.lineTo(2.9*A,y1-.45*A);P.lineTo(3*A,y1);P.lineTo(4*A,y1);
+  P.lineTo(4*A+g,y1+g);P.lineTo(4*A+g,y0-g);P.lineTo(4*A,y0);tuckBottom(P,A,y0);P.closePath();
+  const F2=new Path2D();F2.moveTo(0,y1);F2.lineTo(4*A,y1);F2.moveTo(0,y0);F2.lineTo(4*A,y0);for(let i=1;i<=4;i++){F2.moveTo(i*A,y1);F2.lineTo(i*A,y0)}F2.moveTo(A,y1-A);F2.lineTo(2*A,y1-A);F2.moveTo(0,y0+A);F2.lineTo(A,y0+A);
+  const a=finishBox(x,P,F2,[0,1,2,3].map(i=>[i*A+A/2,y1+H/2,A,H]),src);return{c,a,faces:4}}
+function coneBox(src,Wb,Hc){const R=Wb/2,L=Math.hypot(Hc,R),ph=Math.min(Math.PI*1.6,2*Math.PI*R/L),a0=-Math.PI/2-ph/2,g=Math.min(9*K,.12*Wb),u=[Math.cos(a0),Math.sin(a0)],n=[u[1],-u[0]];
+  const pts=[[0,0],[u[0]*L*.15+n[0]*g,u[1]*L*.15+n[1]*g],[u[0]*L*.95+n[0]*g,u[1]*L*.95+n[1]*g]];for(let i=0;i<=40;i++){const a=a0+ph*i/40;pts.push([Math.cos(a)*L,Math.sin(a)*L])}
+  const o=6,mx=Math.min(...pts.map(p=>p[0])),my=Math.min(...pts.map(p=>p[1])),c=mk(Math.max(...pts.map(p=>p[0]))-mx+2*o,Math.max(...pts.map(p=>p[1]))-my+2*o),x=c.getContext('2d');x.translate(o-mx,o-my);
+  const P=new Path2D();P.moveTo(0,0);P.lineTo(...pts[1]);P.lineTo(...pts[2]);P.lineTo(u[0]*L,u[1]*L);P.arc(0,0,L,a0,a0+ph);P.closePath();
+  const F2=new Path2D();F2.moveTo(0,0);F2.lineTo(u[0]*L,u[1]*L);const ch=2*.62*L*Math.sin(Math.min(ph,Math.PI*.9)/2);
+  const a=finishBox(x,P,F2,[[0,-.62*L,ch*.62,.32*L,0]],src);return{c,a,faces:1}}
+function marmitaBox(src,W,h){const D=.72*W,t=.35*h,x0=h,yL1=t+D,yB1=yL1+h,yS1=yB1+D,yF1=yS1+h,o=6,c=mk(W+2*h+2*o,yF1+2*o),x=c.getContext('2d');x.translate(o,o);const R=x0+W,q=.75*h;
+  const P=new Path2D();P.moveTo(x0,t);P.lineTo(x0+.06*W,0);P.lineTo(R-.06*W,0);P.lineTo(R,t);
+  P.lineTo(R+.7*h,t+.2*D);P.lineTo(R+.7*h,yL1-.08*D);P.lineTo(R,yL1);P.lineTo(R+q,yL1+.15*h);P.lineTo(R+q,yB1-.1*h);P.lineTo(R,yB1);
+  P.lineTo(R+h,yB1+.05*h);P.lineTo(R+h,yS1-.05*h);P.lineTo(R,yS1);P.lineTo(R+q,yS1+.1*h);P.lineTo(R+q,yF1-.15*h);P.lineTo(R,yF1);
+  P.lineTo(x0,yF1);P.lineTo(x0-q,yF1-.15*h);P.lineTo(x0-q,yS1+.1*h);P.lineTo(x0,yS1);P.lineTo(0,yS1-.05*h);P.lineTo(0,yB1+.05*h);P.lineTo(x0,yB1);
+  P.lineTo(x0-q,yB1-.1*h);P.lineTo(x0-q,yL1+.15*h);P.lineTo(x0,yL1);P.lineTo(x0-.7*h,yL1-.08*D);P.lineTo(x0-.7*h,t+.2*D);P.closePath();
+  const F2=new Path2D();for(const y of [t,yL1,yB1,yS1]){F2.moveTo(x0,y);F2.lineTo(R,y)}for(const X0 of [x0,R]){F2.moveTo(X0,t);F2.lineTo(X0,yF1)}
+  const a=finishBox(x,P,F2,[[x0+W/2,(t+yL1)/2,W,D,Math.PI],[x0+W/2,(yS1+yF1)/2,W,h,Math.PI]],src);return{c,a,faces:2}}
+function petalaBox(src,S,Hp){Hp=Math.max(Hp,S*.55);const e=(Hp*Hp-S*S/4)/(2*Hp),R=Hp-e,o=6,ext=Hp,c=mk(S+2*ext+2*o,S+2*ext+2*o),x=c.getContext('2d');x.translate(o+ext+S/2,o+ext+S/2);
+  const h=S/2,C=[[-h,-h],[h,-h],[h,h],[-h,h]],P=new Path2D();P.moveTo(...C[0]);
+  for(let k=0;k<4;k++){const A=C[k],B=C[(k+1)%4],m=[(A[0]+B[0])/2,(A[1]+B[1])/2],nl=Math.hypot(m[0],m[1]),n=[m[0]/nl,m[1]/nl],cc=[m[0]+n[0]*e,m[1]+n[1]*e];
+    P.arc(cc[0],cc[1],R,Math.atan2(A[1]-cc[1],A[0]-cc[0]),Math.atan2(B[1]-cc[1],B[0]-cc[0]),false)}
+  P.closePath();const F2=new Path2D();F2.moveTo(...C[0]);for(const k of [1,2,3,0])F2.lineTo(...C[k]);
+  const arts=[[0,-h-Hp*.45,S*.8,Hp*.55,0],[h+Hp*.45,0,S*.8,Hp*.55,Math.PI/2],[0,h+Hp*.45,S*.8,Hp*.55,Math.PI],[-h-Hp*.45,0,S*.8,Hp*.55,-Math.PI/2]];
+  const a=finishBox(x,P,F2,arts,src);return{c,a,faces:4}}
+function trapBox(src,b,hs){const tt=1.35*b,kk=tt/b;let ls=hs,th=0,r1=0;for(let i=0;i<4;i++){r1=ls/(kk-1);th=2*Math.asin(Math.min(.99,b/(2*r1)));ls=hs/Math.cos(th/2)}
+  const r2=r1+ls,a0=Math.PI/2-2*th,D=k=>[Math.cos(a0+k*th),Math.sin(a0+k*th)],I=[0,1,2,3,4].map(k=>D(k).map(v=>v*r1)),E=[0,1,2,3,4].map(k=>D(k).map(v=>v*r2));
+  const add=(p,v,m)=>[p[0]+v[0]*m,p[1]+v[1]*m],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],nrm=v=>{const l=Math.hypot(v[0],v[1]);return[v[0]/l,v[1]/l]};
+  const pts=[],ops=[];const L=p=>{ops.push(['l',p]);pts.push(p)},Q=(c,p)=>{ops.push(['q',c,p]);pts.push(c,p)};
+  const dust=(A,B,n,d)=>{const u=nrm(sub(B,A));L(add(add(A,u,.12*Math.hypot(...sub(B,A))),n,d));L(add(add(B,u,-.12*Math.hypot(...sub(B,A))),n,d));L(B)};
+  const lid=(A,B,n,w)=>{const u=nrm(sub(B,A)),A2=add(A,n,w),B2=add(B,n,w);L(A2);L(add(add(A2,u,.04*w),n,.22*w));Q(add(add(A2,u,.05*w),n,.3*w),add(add(A2,u,.15*w),n,.3*w));L(add(add(B2,u,-.15*w),n,.3*w));Q(add(add(B2,u,-.05*w),n,.3*w),add(add(B2,u,-.04*w),n,.22*w));L(B2);L(B);return[A2,B2]};
+  pts.push(I[0]);L(E[0]);const out=k=>nrm(add(E[k],sub(E[k+1],E[k]),.5)),inn=k=>{const v=nrm(add(I[k],sub(I[k+1],I[k]),.5));return[-v[0],-v[1]]};
+  dust(E[0],E[1],out(0),.5*tt);dust(E[1],E[2],out(1),.55*tt);dust(E[2],E[3],out(2),.5*tt);
+  {const A=E[3],B=E[4],n=out(3),u=nrm(sub(B,A)),w=tt;L(add(add(A,u,.12*w),n,.55*w));L(add(add(A,u,.3*w),n,.55*w));Q(add(add(A,u,.5*w),n,.85*w),add(add(A,u,.7*w),n,.55*w));L(add(add(A,u,.88*w),n,.55*w));L(B)}
+  const lt=null;
+  const g=Math.min(8*K,.15*b),d4=D(4),m=[-d4[1],d4[0]];L(add(add(E[4],m,g),d4,-g));L(add(add(I[4],m,g),d4,g));L(I[4]);
+  L(I[3]);dust(I[3],I[2],inn(2),.4*b);const lb=lid(I[2],I[1],inn(1),b);dust(I[1],I[0],inn(0),.4*b);
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),o=6,mx=Math.min(...xs),my=Math.min(...ys),c=mk(Math.max(...xs)-mx+2*o,Math.max(...ys)-my+2*o),x=c.getContext('2d');x.translate(o-mx,o-my);
+  const P=new Path2D();P.moveTo(...I[0]);for(const op of ops){if(op[0]==='l')P.lineTo(...op[1]);else P.quadraticCurveTo(...op[1],...op[2])}P.closePath();
+  const F2=new Path2D();for(const k of [1,2,3,4]){F2.moveTo(...I[k]);F2.lineTo(...E[k])}for(let k=0;k<4;k++){F2.moveTo(...E[k]);F2.lineTo(...E[k+1]);F2.moveTo(...I[k]);F2.lineTo(...I[k+1])}
+  F2.moveTo(...lb[0]);F2.lineTo(...lb[1]);
+  {const A=E[1],B=E[2],n=out(1),u=nrm(sub(B,A)),p1=add(add(A,u,.3*tt),n,.35*tt),p2=add(add(A,u,.7*tt),n,.35*tt),q=[n[0]*.012*tt,n[1]*.012*tt];P.moveTo(p1[0]-q[0],p1[1]-q[1]);P.lineTo(p2[0]-q[0],p2[1]-q[1]);P.lineTo(p2[0]+q[0],p2[1]+q[1]);P.lineTo(p1[0]+q[0],p1[1]+q[1]);P.closePath()}
+  const arts=[0,1,2,3].map(k=>{const ang=a0+(k+.5)*th,cc=[Math.cos(ang)*(r1+r2)/2,Math.sin(ang)*(r1+r2)/2];return[cc[0],cc[1],b*.95,hs*.72,ang+Math.PI/2]});
+  const a=finishBox(x,P,F2,arts,src);return{c,a,faces:4}}
+function makeBox(src){const m=val('#mBox')||'milk';let w=Math.min(10,Math.max(2,+val('#wBox')||BOXDEF[m].w))*10*K,h=Math.min(18,Math.max(3,+val('#hBox')||BOXDEF[m].h))*10*K;
+  const AW=PW-2*MG,AH=PH-2*MG,build=(w,h)=>m==='milk'?milkBox(src,w,h):m==='tri'?triBox(src,w,h):m==='pip'?pipBox(src,w,h):m==='maleta'?maletaBox(src,w,h):m==='cone'?coneBox(src,w,h):m==='marmita'?marmitaBox(src,w,h):m==='cubo'?cuboBox(src,w,h):m==='trap'?trapBox(src,w,h):m==='petala'?petalaBox(src,w,h):balaBox(src,w,h,m==='meia');
+  const fits=c=>(c.width<=AW&&c.height<=AH)||(c.height<=AW&&c.width<=AH);
+  if($('#bigBox').checked){let lo=.2,hi=5;for(let i=0;i<14;i++){const f=(lo+hi)/2,t=build(w*f,h*f);if(fits(t.c))lo=f;else hi=f}w*=lo;h*=lo;
+    $('#bigInfo').textContent=`Tamanho usado: ${BOXDEF[m].lw.replace(' cm','')} ${(w/K/10).toFixed(1).replace('.',',')} cm × ${BOXDEF[m].lh.replace(' cm','')} ${(h/K/10).toFixed(1).replace('.',',')} cm`}else $('#bigInfo').textContent='';
+  let b=build(w,h);
+  if(!fits(b.c)){let lo=.05,hi=1;for(let i=0;i<14;i++){const f=(lo+hi)/2;if(fits(build(w*f,h*f).c))lo=f;else hi=f}w*=lo;h*=lo;b=build(w,h);
+    $('#bigInfo').textContent=`Do tamanho digitado não cabia na folha. Ajustei para o maior que cabe: ${BOXDEF[m].lw.replace(' cm','')} ${(w/K/10).toFixed(1).replace('.',',')} cm × ${BOXDEF[m].lh.replace(' cm','')} ${(h/K/10).toFixed(1).replace('.',',')} cm`}
+  const c=b.c;if(c.width<=AW&&c.height<=AH)return b;
+  if(c.height<=AW&&c.width<=AH){const r=mk(c.height,c.width),x=r.getContext('2d');x.translate(c.height,0);x.rotate(Math.PI/2);x.drawImage(c,0,0);b.c=r;return b}
+  return null}
+function nest(c,t,max){const S=8,W=Math.ceil(c.width/S),H=Math.ceil(c.height/S),sm=mk(W,H),sx2=sm.getContext('2d');sx2.drawImage(c,0,0,W,H);
+  const a=sx2.getImageData(0,0,W,H).data,occ=new Uint8Array(W*H),mg=Math.ceil(2*K/S);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(a[(y*W+x)*4+3]>8)for(let dy=-mg;dy<=mg;dy++)for(let dx=-mg;dx<=mg;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<W&&Y<H)occ[Y*W+X]=1}
+  const out=mk(c.width,c.height),o=out.getContext('2d');o.drawImage(c,0,0);const tw=Math.ceil(t.width/S),th=Math.ceil(t.height/S);let n=0;
+  while(n<max){const ps=new Int32Array((W+1)*(H+1));for(let y=0;y<H;y++)for(let x=0;x<W;x++)ps[(y+1)*(W+1)+x+1]=occ[y*W+x]+ps[y*(W+1)+x+1]+ps[(y+1)*(W+1)+x]-ps[y*(W+1)+x];
+    let f=null;for(let y=0;y+th<=H&&!f;y++)for(let x=0;x+tw<=W;x++){const v=ps[(y+th)*(W+1)+x+tw]-ps[y*(W+1)+x+tw]-ps[(y+th)*(W+1)+x]+ps[y*(W+1)+x];if(!v){f=[x,y];break}}
+    if(!f)break;o.drawImage(t,f[0]*S,f[1]*S);for(let y=f[1]-mg;y<f[1]+th+mg;y++)for(let x=f[0]-mg;x<f[0]+tw+mg;x++)if(x>=0&&y>=0&&x<W&&y<H)occ[y*W+x]=1;n++}
+  return{c:out,n}}
+function sticker(src,w,h){const B=1.5*K,Lc=st.cut?.4*K:0,p=Math.ceil(B+Lc+4),c=mk(Math.ceil(w+2*p),Math.ceil(h+2*p)),x=c.getContext('2d'),sil=mk(c.width,c.height);sil.getContext('2d').drawImage(src,p,p,w,h);
+  const tint=col=>{const t=mk(c.width,c.height),tx=t.getContext('2d');tx.drawImage(sil,0,0);tx.globalCompositeOperation='source-in';tx.fillStyle=col;tx.fillRect(0,0,t.width,t.height);return t};
+  const grow=(t,r)=>{for(const f of [1,.66,.33]){const rr=r*f,n=Math.max(16,Math.ceil(rr/1.5));for(let i=0;i<n;i++){const a=i/n*2*Math.PI;x.drawImage(t,rr*Math.cos(a),rr*Math.sin(a))}}x.drawImage(t,0,0)};
+  if(Lc)grow(tint('#555'),B+Lc);grow(tint('#fff'),B);x.drawImage(src,p,p,w,h);return c}
+function pack(list){const W=PW-2*MG+GAP,H=PH-2*MG+GAP,bins=[];
+  const its=list.map(c=>({c,w:c.width+GAP,h:c.height+GAP})).sort((a,b)=>b.h-a.h||b.w-a.w);
+  const place=(bin,it)=>{let r=null;for(const f of bin.free){if(it.w<=f.w&&it.h<=f.h&&(!r||f.y+it.h<r.y+r.h||(f.y+it.h===r.y+r.h&&f.x<r.x)))r={x:f.x,y:f.y,w:it.w,h:it.h}}
+    if(!r)return false;const nf=[];
+    for(const f of bin.free){if(r.x>=f.x+f.w||r.x+r.w<=f.x||r.y>=f.y+f.h||r.y+r.h<=f.y){nf.push(f);continue}
+      if(r.x>f.x)nf.push({x:f.x,y:f.y,w:r.x-f.x,h:f.h});if(r.x+r.w<f.x+f.w)nf.push({x:r.x+r.w,y:f.y,w:f.x+f.w-r.x-r.w,h:f.h});
+      if(r.y>f.y)nf.push({x:f.x,y:f.y,w:f.w,h:r.y-f.y});if(r.y+r.h<f.y+f.h)nf.push({x:f.x,y:r.y+r.h,w:f.w,h:f.y+f.h-r.y-r.h})}
+    const ins=(a,b)=>a.x>=b.x&&a.y>=b.y&&a.x+a.w<=b.x+b.w&&a.y+a.h<=b.y+b.h;bin.free=nf.filter((a,i)=>!nf.some((b,j)=>j!==i&&ins(a,b)&&(!ins(b,a)||j<i)));
+    bin.placed.push({c:it.c,x:MG+r.x,y:MG+r.y});return true};
+  for(const it of its){if(bins.some(b=>place(b,it)))continue;const b={free:[{x:0,y:0,w:W,h:H}],placed:[]};bins.push(b);if(!place(b,it))b.placed.push({c:it.c,x:MG,y:MG})}
+  return bins.map(b=>b.placed)}
+
+function gridPack(groups){const out=[];let s=null,y=0;const ns=()=>{s=[];out.push(s);y=MG};
+  for(const g of groups){const w=g.c.width,h=g.c.height,per=Math.max(1,Math.floor((PW-2*MG+GAP)/(w+GAP)));let left=g.q;
+    while(left>0){if(!s||y+h>PH-MG)ns();const n=Math.min(per,left);for(let i=0;i<n;i++)s.push({c:g.c,x:MG+i*(w+GAP),y});left-=n;y+=h+GAP}}
+  return out}
+/* ---------- Gerar folhas ---------- */
+const srcFor=k=>{if(st.kimg[k]===0)return null;const p=st.imgs.find(i=>i.id===st.kimg[k])||st.imgs[0];return p?p.cc:null};
+async function run(){
+  if(busy){again=true;return}busy=true;$('#stat').textContent='Preparando…';
+  try{
+    for(const p of st.imgs){const before=p.cc;if(!p.cc){$('#stat').textContent=p.mode==='ia'&&!sessP?'Carregando a IA de recorte (só na primeira vez)…':'Recortando…'}
+      await procImg(p);if(p.cc&&!p.placed&&st.doTopo)placeImg(p);if(p.cc!==before){renderImgs();syncSel();renderStage(true)}}
+    try{await document.fonts.load(`300px "${st.font}"`);textCache.k=''}catch(e){}
+    const warns=[],kinds=[];let n=0;const out=[];
+    if(st.doTopo)st.pages.forEach((pg,i)=>{const L=pg.filter(it=>dims(it));if(!L.length)return;n+=L.length;
+      const c=mk(PW,PH),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,PW,PH);const o=outlineFor(L,K);if(o)x.drawImage(o,0,0);drawItems(x,K,L);out.push(c);
+      for(const it of L){const d=dims(it),rad=it.r*Math.PI/180,hw=(Math.abs(d.w*Math.cos(rad))+Math.abs(d.h*Math.sin(rad)))/2,hh=(Math.abs(d.w*Math.sin(rad))+Math.abs(d.h*Math.cos(rad)))/2;
+        if(it.x-hw<3||it.x+hw>207||it.y-hh<3||it.y+hh>294)warns.push(`Folha ${i+1}: "${nameOf(it)}" está saindo da borda da folha e vai ser cortada.`);
+        if(it.kind==='img'){const p=st.imgs.find(q=>q.id===it.imgId);if(p&&p.oh/(d.h/25.4)<130)warns.push(`Folha ${i+1}: "${nameOf(it)}" está grande demais para a qualidade da imagem e pode sair borrada.`)}}});
+    if(out.length)kinds.push('topo');
+    const kit=[];
+    if($('#kTop').checked&&+val('#qTop')>0){const q=Math.min(120,+val('#qTop'));kit.push({c:topper(Math.min(8,Math.max(2.5,+val('#cTop')||4)),srcFor('top')),q});n+=q;kinds.push('toppers')}
+    if($('#kTag').checked&&+val('#qTag')>0){const q=Math.min(120,+val('#qTag'));kit.push({c:tag(srcFor('tag')),q});n+=q;kinds.push('tags')}
+    if($('#kBox').checked&&+val('#qBox')>0){const q=Math.min(40,+val('#qBox')),bx=makeBox(srcFor('box'));if(!bx)warns.push('A caixinha ficou maior que a folha A4. Diminua o lado ou a altura.');else{const cp=bx.copies||1;let bc=bx.c,left=0,stk=null;
+      if($('#k3d').checked&&bx.a.w>0&&srcFor('box')){stk=sticker(srcFor('box'),bx.a.w,bx.a.h);const per=Math.round(bx.faces/cp);const r=nest(bc,stk,per);bc=r.c;left=per-r.n}
+      kit.push({c:bc,q:q*cp});n+=q;kinds.push('caixinhas');if(stk&&left>0)kit.push({c:stk,q:q*cp*left})}}
+    for(const s of gridPack(kit)){const c=mk(PW,PH),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,PW,PH);for(const it of s)x.drawImage(it.c,it.x,it.y);out.push(c)}
+    sheets=out;
+    $('#sheets').innerHTML=sheets.map((c,i)=>`<img src="${c.toDataURL('image/jpeg',.9)}" alt="Folha ${i+1}">`).join('');
+    $('#warns').innerHTML=[...new Set(warns)].map(w=>`<p class="warn">${esc(w)}</p>`).join('');
+    $('#stat').textContent=n?`${n} peças em ${sheets.length} ${sheets.length>1?'folhas':'folha'} A4`:'Nenhuma peça ainda. Envie uma imagem.';
+    const e=$('#eco');e.hidden=!kinds.length;e.innerHTML=kinds.length?`<span class="muted">Economia neste pedido (estimativa)</span><b>R$ ${kinds.length*10},00</b><span class="muted">${kinds.length} ${kinds.length>1?'artes':'arte'} que você deixa de encomendar (${esc(kinds.join(', '))}), a R$ 10 cada.</span>`:'';
+  }catch(e){$('#stat').textContent='Algo deu errado ao montar as folhas. Tente de novo.'}
+  busy=false;if(again){again=false;run()}}
+const queue=()=>{clearTimeout(timer);timer=setTimeout(run,400)};
+
+/* ---------- Imagens ---------- */
+function renderImgs(){
+  $('#imgs').innerHTML=st.imgs.map(p=>`<div class="im" data-id="${p.id}"><img src="${p.cc?p.cc.toDataURL():p.url}" alt=""><b>${esc(p.name)}</b><button class="link" data-del>Remover</button>
+  <div class="row"><select data-mode aria-label="Recorte do fundo"><option value="ia"${p.mode==='ia'?' selected':''}>Recorte por IA (fotos)</option><option value="liso"${p.mode==='liso'?' selected':''}>Fundo liso</option><option value="nao"${p.mode==='nao'?' selected':''}>Não recortar</option></select><button class="ghost" data-crop>${p.crop?'Parte marcada':'Escolher parte'}</button><button class="ghost" data-add>+ Na folha</button></div>
+  ${p.err?`<p class="q">${esc(p.err)}</p>`:''}</div>`).join('');
+  for(const [k,id] of [['top','#iTop'],['tag','#iTag'],['box','#iBox']]){if(st.kimg[k]!==0&&!st.imgs.some(p=>p.id===st.kimg[k]))st.kimg[k]=st.imgs.length?st.imgs[0].id:0;
+    $(id).innerHTML=`<option value="0"${st.kimg[k]===0?' selected':''}>Sem imagem (só nome e estampa)</option>`+st.imgs.map(p=>`<option value="${p.id}"${st.kimg[k]===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}}
+const imOf=el=>st.imgs.find(p=>p.id===+el.closest('.im').dataset.id);
+$('#imgs').addEventListener('change',e=>{if(!e.target.matches('[data-mode]'))return;const p=imOf(e.target);p.mode=e.target.value;queue()});
+$('#imgs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=imOf(b);
+  if(b.hasAttribute('data-del')){st.imgs=st.imgs.filter(i=>i!==p);st.pages=st.pages.map(pg=>pg.filter(i=>i.imgId!==p.id));st.sel=null;renderImgs();syncSel();renderStage(true);queue()}
+  else if(b.hasAttribute('data-crop'))openCrop(p);
+  else if(b.hasAttribute('data-add')){if(!p.cc)return msg('Espere a imagem terminar de recortar.');placeImg(p);syncSel();renderStage(true);queue()}});
+function addFile(f){if(!f.type.startsWith('image/'))return;const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const p={id:nid++,name:'Imagem '+(++imgCount),img:im,url,mode:'ia',crop:null,placed:false};st.imgs.push(p);renderImgs();queue()};
+  im.onerror=()=>msg(`Não consegui abrir "${f.name}". Envie em JPG ou PNG.`);im.src=url}
+$('#file').addEventListener('change',e=>{[...e.target.files].forEach(addFile);e.target.value=''});
+const dz=$('#drop');dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('on')});dz.addEventListener('dragleave',()=>dz.classList.remove('on'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('on');[...e.dataTransfer.files].forEach(addFile)});
+
+/* ---------- Escolher parte ---------- */
+let cp=null,sel=null,start=null;const mw=$('#mwrap'),mi=$('#mimg'),mr=$('#mrect');
+function showSel(){if(!sel){mr.hidden=true;return}const ir=mi.getBoundingClientRect(),wr=mw.getBoundingClientRect();mr.hidden=false;
+  Object.assign(mr.style,{left:(ir.left-wr.left+sel.x*ir.width)+'px',top:(ir.top-wr.top+sel.y*ir.height)+'px',width:sel.w*ir.width+'px',height:sel.h*ir.height+'px'})}
+function openCrop(p){cp=p;sel=p.crop?{...p.crop}:null;mi.onload=showSel;mi.src=p.url;$('#modal').hidden=false;if(mi.complete)showSel()}
+const pt=e=>{const r=mi.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))}};
+mw.addEventListener('pointerdown',e=>{start=pt(e);sel={x:start.x,y:start.y,w:0,h:0};mw.setPointerCapture(e.pointerId);showSel()});
+mw.addEventListener('pointermove',e=>{if(!start)return;const q=pt(e);sel={x:Math.min(start.x,q.x),y:Math.min(start.y,q.y),w:Math.abs(q.x-start.x),h:Math.abs(q.y-start.y)};showSel()});
+mw.addEventListener('pointerup',()=>{start=null;if(sel&&(sel.w<.03||sel.h<.03))sel=null;showSel()});
+const closeCrop=()=>{$('#modal').hidden=true;cp=null};
+const recrop=c=>{if(!cp)return;cp.crop=c;cp._k='';renderImgs();queue()};
+$('#mok').addEventListener('click',()=>{recrop(sel);closeCrop()});$('#mall').addEventListener('click',()=>{recrop(null);closeCrop()});$('#mno').addEventListener('click',closeCrop);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeCrop()});
+
+/* ---------- Controles ---------- */
+function renderFonts(){const t=esc(val('#name').trim()||'Maria');$('#fonts').innerHTML=FONTG.map(([g,fs])=>`<h3>${g}</h3><div class="fg">${fs.map(f=>`<button data-font="${f}" aria-pressed="${f===st.font}" aria-label="Fonte ${f}" style="font-family:'${f}',cursive">${t}</button>`).join('')}</div>`).join('')}
+renderFonts();
+$('#occ').innerHTML=OCC.map(o=>`<button aria-pressed="${o===st.occ}">${o}</button>`).join('');
+$('#occ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.occ=b.textContent;for(const x of $('#occ').children)x.setAttribute('aria-pressed',x===b);
+  $('#tTag').value=st.occ==='Formatura'?'Parabéns!':st.occ==='Chá de bebê'?'Bem-vindo!':'Obrigado!';queue()});
+$('#name').addEventListener('input',()=>{clearTimeout(window.__rf);window.__rf=setTimeout(renderFonts,300);if(nameCanvas()&&!allItems().some(i=>i.kind==='text')){const s=freeSpot(110,45)||{x:105,y:250};items().push({id:nid++,kind:'text',x:s.x,y:s.y,w:110,r:0});syncSel()}renderStage(true);queue()});
+$('#age').addEventListener('input',()=>{renderStage(true);queue()});
+$('#fonts').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;st.font=b.dataset.font;for(const x of $('#fonts').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);try{await document.fonts.load(`300px "${st.font}"`)}catch(_){}textCache.k='';renderStage(true);queue()});
+$('#tstyle').addEventListener('change',e=>{st.tstyle=e.target.value;renderStage(true);queue()});
+$('#l2').addEventListener('change',e=>{st.l2=+e.target.value;renderStage(true);queue()});
+$('#dcolor').addEventListener('input',e=>{st.dcolor=e.target.value;if(!st.dark){st.dark=true;$('#dark').checked=true}renderStage(true);queue()});
+$('#dark').addEventListener('change',e=>{st.dark=e.target.checked;renderStage(true);queue()});
+$('#color').addEventListener('input',e=>{st.color=e.target.value;renderStage(true);queue()});
+$('#bcolor').addEventListener('input',e=>{st.bcolor=e.target.value;renderStage(true);queue()});
+$('#border').addEventListener('input',e=>{st.border=+e.target.value;$('#bv').textContent=st.border;renderStage(true);queue()});
+$('#cut').addEventListener('change',e=>{st.cut=e.target.checked;renderStage(true);queue()});
+for(const id of ['#iTop','#iTag','#iBox'])$(id).addEventListener('change',e=>{st.kimg[e.target.dataset.k]=+e.target.value;queue()});
+for(const id of ['#kTop','#kTag','#kBox','#qTop','#qTag','#qBox','#cTop','#tTag','#wBox','#hBox','#cBox','#k3d','#pBox','#pcBox','#bigBox'])$(id).addEventListener('input',queue);
+$('#sBox').addEventListener('input',e=>{$('#sBv').textContent=e.target.value;queue()});
+function boxUI(reset){const d=BOXDEF[val('#mBox')];$('#lwBox').textContent=d.lw;$('#lhBox').textContent=d.lh;$('#boxHint').textContent=d.hint+' Faça uma de teste antes de produzir em quantidade.';if(reset){$('#wBox').value=d.w;$('#hBox').value=d.h}}
+$('#mBox').addEventListener('change',()=>{boxUI(true);queue()});boxUI(false);
+function applyModes(){const on={topo:st.doTopo,kTop:$('#kTop').checked,kTag:$('#kTag').checked,kBox:$('#kBox').checked};
+  for(const b of $('#modes').querySelectorAll('button'))b.setAttribute('aria-pressed',on[b.dataset.m]);
+  document.querySelector('section[aria-label="Folha A4"]').style.display=on.topo?'':'none';
+  for(const k of ['kTop','kTag','kBox'])$('#'+k).closest('.kitrow').style.display=on[k]?'':'none';
+  $('#kTop').closest('.card').style.display=(on.kTop||on.kTag||on.kBox)?'':'none'}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;
+  if(m==='topo'){st.doTopo=!st.doTopo;if(st.doTopo){for(const p of st.imgs)if(p.cc&&!p.placed)placeImg(p);syncSel();renderStage(true)}}else $('#'+m).checked=!$('#'+m).checked;
+  applyModes();queue()});
+for(const k of ['kTop','kTag','kBox'])$('#'+k).addEventListener('change',applyModes);applyModes();
+
+/* ---------- Baixar ---------- */
+async function save(filename,data){
+  const type=filename.endsWith('.pdf')?'application/pdf':filename.endsWith('.docx')?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'image/png',blob=data instanceof Blob?data:new Blob([data],{type});
+  if(inClaude){try{await dl.save({filename,data:blob});msg('Arquivo pronto.')}catch(e){msg(e&&e.code==='declined'?'Download cancelado.':'Não deu para baixar aqui.')}return}
+  const mobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if(mobile&&navigator.canShare){const file=new File([blob],filename,{type});if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});msg('Pronto! Escolha "Salvar em Arquivos" ou "Salvar imagem".');return}catch(e){if(e&&e.name==='AbortError'){msg('Cancelado.');return}}}}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);
+  msg(mobile?'Arquivo baixado. Procure na pasta Downloads.':'Arquivo salvo na pasta Downloads do computador.')}
+$('#pdf').addEventListener('click',async()=>{if(!sheets.length)return msg('Envie uma imagem primeiro.');if(!window.jspdf)return msg('Ainda carregando o gerador de PDF. Tente de novo em alguns segundos.');
+  msg('Gerando PDF…');const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'});sheets.forEach((c,i)=>{if(i)d.addPage();d.addImage(c.toDataURL('image/jpeg',.94),'JPEG',0,0,210,297)});await save('topo-de-bolo.pdf',d.output('blob'))});
+function zipStore(files){const enc=new TextEncoder(),T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
+  const crc=d=>{let c=0xFFFFFFFF;for(let i=0;i<d.length;i++)c=T[(c^d[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+  const parts=[],cent=[];let off=0;for(const f of files){const nm=enc.encode(f.name),d=f.data,c=crc(d),h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+    parts.push(h,nm,d);const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint32(16,c,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cent.push(ch,nm);off+=30+nm.length+d.length}
+  const cs=cent.reduce((a,b)=>a+b.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cent,e],{type:'application/zip'})}
+async function makeDocx(){const enc=new TextEncoder(),files=[],W=7560000,H=10692000;let body='',rels='';
+  for(let i=0;i<sheets.length;i++){const b=await new Promise(r=>sheets[i].toBlob(r,'image/png'));files.push({name:`word/media/folha${i+1}.png`,data:new Uint8Array(await b.arrayBuffer())});
+    rels+=`<Relationship Id="rI${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/folha${i+1}.png"/>`;
+    body+=`<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="${i+1}" behindDoc="1" locked="1" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionV><wp:extent cx="${W}" cy="${H}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/><wp:docPr id="${i+1}" name="Folha ${i+1}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${i+1}" name="folha${i+1}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rI${i+1}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${W}" cy="${H}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>${i<sheets.length-1?'<w:r><w:br w:type="page"/></w:r>':''}</w:p>`}
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  files.unshift({name:'[Content_Types].xml',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')},
+    {name:'_rels/.rels',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')},
+    {name:'word/document.xml',data:enc.encode(doc)},
+    {name:'word/_rels/document.xml.rels',data:enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels}</Relationships>`)});
+  return zipStore(files)}
+$('#docx').addEventListener('click',async()=>{if(!sheets.length)return msg('Monte alguma peça primeiro.');msg('Preparando o arquivo do Word…');const b=await makeDocx();await save(`topo-${(val('#name')||'pedido').trim().replace(/[^\wÀ-ÿ -]/g,'')||'pedido'}.docx`,new Blob([b],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}))});
+$('#png').addEventListener('click',async()=>{if(!sheets.length)return msg('Envie uma imagem primeiro.');for(let i=0;i<sheets.length;i++){const b=await new Promise(r=>sheets[i].toBlob(r,'image/png'));await save(`folha-${i+1}.png`,b)}});
+
+/* ---------- Início ---------- */
+syncSel();renderStage(true);run();
+if(window.claude&&claude.use){inClaude=true;(async()=>{try{dl=await claude.use('downloads')}catch(e){dl=null}if(dl){$('#pdf').hidden=false;$('#png').hidden=false;$('#docx').hidden=false}else $('#save').hidden=false})()}
+else{$('#pdf').hidden=false;$('#png').hidden=false;$('#docx').hidden=false;if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+}
+</script>
+</body>
+</html>
